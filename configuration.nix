@@ -227,6 +227,7 @@
     bat
     xeyes
     sherlock
+    vlc
 
   #java
     jetbrains.idea
