@@ -1,0 +1,75 @@
+{ config, pkgs, ... }: {
+
+
+  home = {
+    username = "ali-a";
+    homeDirectory = "/home/ali-a";
+    stateVersion = "26.05";
+    packages = with pkgs; [
+        fastfetch
+        btop
+        nerd-fonts.symbols-only
+    ];
+  };
+
+  programs.bash = {
+    enable = true;
+
+    shellAliases = {
+      vim = "nvim";
+      rebuild = "sudo nixos-rebuild switch";
+      hrebuild = "home-manager switch";
+      cls = "clear";
+      edithome = "vim ~/.config/home-manager/home.nix";
+      editconfig = "sudoedit /etc/nixos/configuration.nix";
+      editflake = "sudoedit /etc/nixos/flake.nix";
+      updateflake = "nix flake update";
+      updategit = "cp /etc/nixos/*.{nix,lock} ~/dotfiles/; cp ~/.config/home-manager/* ~/dotfiles/ ;git -C ~/dotfiles/ add .; git -C ~/dotfiles/ commit; git -C ~/dotfiles/ push origin main";
+      e = "exit";
+
+    };
+
+      bashrcExtra = ''
+    if [[ $- == *i* ]]; then
+      fastfetch
+      EDITOR="nvim"
+      SUDO_EDIT="nvim"
+      export PATH="$HOME/go/bin:$PATH"
+      export SDL_VIDEO_DRIVER=wayland
+    fi
+
+    '';
+  };
+
+fonts.fontconfig.enable = true;
+
+programs.kitty = {
+  enable = true;
+  settings = {
+    confirm_os_window_close = 0;
+    dynamic_background_opacity = true;
+    enable_audio_bell = false;
+    mouse_hide_wait = "-1.0";
+    window_padding_width = 0;
+    background_opacity = "0.8";
+    background_blur = 0;
+  };
+};
+
+
+
+
+
+
+
+
+  programs.neovim = {
+      enable = true;
+      defaultEditor = true;
+      plugins = with pkgs.vimPlugins; [
+            gruvbox-material
+            nerdtree
+      ];
+  };
+
+}
