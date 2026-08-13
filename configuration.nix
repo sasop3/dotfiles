@@ -228,6 +228,7 @@
     xeyes
     sherlock
     vlc
+    thunderbird
 
   #java
     jetbrains.idea
