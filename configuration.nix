@@ -223,12 +223,12 @@
     protonup-qt
     gh
     pandoc
-    cloudflare-warp
     bat
     xeyes
     sherlock
     vlc
     thunderbird
+    uv
 
   #java
     jetbrains.idea
