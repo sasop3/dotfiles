@@ -204,7 +204,14 @@
     nvibrant
     xkbcomp
     cargo
-    python3
+    
+    (python3.withPackages (ps: with ps; [ 
+    	#python packages 
+    	pygame 
+	discordpy
+    ]))
+
+
     mullvad-vpn
     telegram-desktop
     lua
@@ -224,12 +231,11 @@
     gh
     pandoc
     bat
-    xeyes
     sherlock
     vlc
     thunderbird
     uv
-
+   
   #java
     jetbrains.idea
     gradle
@@ -285,3 +291,6 @@
 
   system.stateVersion = "26.05"; 
 }
+
+
+
