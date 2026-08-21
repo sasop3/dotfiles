@@ -46,23 +46,31 @@ fonts.fontconfig.enable = true;
 programs.kitty = {
   enable = true;
   settings = {
-    confirm_os_window_close = 0;
-    dynamic_background_opacity = true;
-    enable_audio_bell = false;
-    mouse_hide_wait = "-1.0";
-    window_padding_width = 0;
-    background_opacity = "0.8";
-    background_blur = 0;
+	confirm_os_window_close = 0;
+	dynamic_background_opacity = true;
+	enable_audio_bell = false;
+	mouse_hide_wait = "-1.0";
+	window_padding_width = 0;
+	background_opacity = "0.8";
+	background_blur = 0;
   };
 };
 
 
 
-
-
-
-
-
+programs.ghostty = {
+	enable = true;
+	settings = {
+		keybind = [
+			"alt+r=new_split:right"
+		];
+		window-width = 127;
+		window-height = 33;
+		custom-shader-animation = true;
+		background-blur = true;
+		background-opacity = 0.7;
+	};
+};
   programs.neovim = {
       enable = true;
       defaultEditor = true;
