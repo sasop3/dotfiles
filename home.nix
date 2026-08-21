@@ -18,7 +18,7 @@
     shellAliases = {
       vim = "nvim";
       rebuild = "sudo nixos-rebuild switch";
-      hrebuild = "home-manager switch";
+      hrebuild = "home-manager switch && sudo cp ~/.config/home-manager/home.nix /etc/nixos/";
       cls = "clear";
       edithome = "vim ~/.config/home-manager/home.nix";
       editconfig = "sudoedit /etc/nixos/configuration.nix";

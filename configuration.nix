@@ -235,7 +235,7 @@
     vlc
     thunderbird
     uv
-   
+    bemenu 
   #java
     jetbrains.idea
     gradle
