@@ -136,7 +136,7 @@
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
-  # Enable sound with pipewire.
+  # Enable sound with pipewire. (AUDIO)
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {
@@ -184,7 +184,7 @@
     localNetworkGameTransfers.openFirewall = true;
   };
 
-  # List packages installed in system profile.
+  # List packages installed in system profile. (PROGRAMS)
   environment.systemPackages = with pkgs; [
     vscode
     home-manager
@@ -204,7 +204,8 @@
     nvibrant
     xkbcomp
     cargo
-    
+    lutris
+
     (python3.withPackages (ps: with ps; [ 
     	#python packages 
     	pygame 
@@ -235,7 +236,9 @@
     vlc
     thunderbird
     uv
-    bemenu 
+    wofi
+
+
   #java
     jetbrains.idea
     gradle

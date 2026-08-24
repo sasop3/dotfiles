@@ -35,7 +35,6 @@
       EDITOR="nvim"
       SUDO_EDIT="nvim"
       export PATH="$HOME/go/bin:$PATH"
-      export SDL_VIDEO_DRIVER=wayland
     fi
 
     '';
