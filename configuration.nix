@@ -13,7 +13,7 @@
   # Bootloader.
   boot = {
     loader.efi.canTouchEfiVariables = true;
-
+    supportedFilesystems = [ "ntfs" ];
     # Grub
     loader.grub.enable = true;
     loader.grub.device = "nodev";
@@ -205,6 +205,11 @@
     xkbcomp
     cargo
     lutris
+    fd
+    ripgrep
+    zoxide
+    maven
+
 
     (python3.withPackages (ps: with ps; [ 
     	#python packages 
@@ -271,6 +276,13 @@
   programs.nix-ld.libraries = with pkgs; [
   	stdenv.cc.cc.lib
 	zlib
+	xorg.libX11
+    	xorg.libXext
+    	xorg.libXxf86vm
+    	xorg.libXtst
+    	libGL
+    	gtk3
+    	glib
   ];
 
   # Experimental
