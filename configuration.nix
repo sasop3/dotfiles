@@ -166,9 +166,14 @@
   # Define session variables	
   environment.sessionVariables = {
   	SDL_VIDEO_DRIVER = "wayland";
-
-
   };
+
+  #delete if no work
+  environment.sessionVariables.XDG_DATA_DIRS = [
+  "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}"
+  "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"
+];
+
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
@@ -276,11 +281,11 @@
   programs.nix-ld.libraries = with pkgs; [
   	stdenv.cc.cc.lib
 	zlib
-	xorg.libX11
-    	xorg.libXext
-    	xorg.libXxf86vm
-    	xorg.libXtst
-    	libGL
+	libx11
+    	libxext
+    	libxxf86vm
+    	libxtst
+    	libglvnd
     	gtk3
     	glib
   ];
