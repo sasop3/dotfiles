@@ -65,6 +65,9 @@
     LC_TIME = "en_US.UTF-8";
   };
 
+  # Fonts
+
+
   # XDG
   xdg.icons.fallbackCursorThemes = [ "Breeze Light" ];
 
@@ -135,6 +138,7 @@
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
+  services.ipp-usb.enable = true;
 
   # Enable sound with pipewire. (AUDIO)
   services.pulseaudio.enable = false;
@@ -166,13 +170,8 @@
   # Define session variables	
   environment.sessionVariables = {
   	SDL_VIDEO_DRIVER = "wayland";
+	STEAM_EXTRA_COMPAT_TOOLS_PATHS = "~/.steam/root/compatibilitytools.d";
   };
-
-  #delete if no work
-  environment.sessionVariables.XDG_DATA_DIRS = [
-  "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}"
-  "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"
-];
 
 
   # Allow unfree packages
@@ -184,10 +183,13 @@
   # Install steam
   programs.steam = {
     enable = true;
+    gamescopeSession.enable = true;
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
     localNetworkGameTransfers.openFirewall = true;
   };
+  programs.gamemode.enable = true;
+  
 
   # List packages installed in system profile. (PROGRAMS)
   environment.systemPackages = with pkgs; [
@@ -214,6 +216,8 @@
     ripgrep
     zoxide
     maven
+    protontricks
+    protonup-ng
 
 
     (python3.withPackages (ps: with ps; [ 

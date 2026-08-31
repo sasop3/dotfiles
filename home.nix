@@ -50,11 +50,22 @@ programs.kitty = {
 	enable_audio_bell = false;
 	mouse_hide_wait = "-1.0";
 	window_padding_width = 0;
-	background_opacity = "0.8";
-	background_blur = 0;
+	background_opacity = "0.9"; 
+
+
+	#font
+	font_family = "JetBrainsMono Nerd Font";
+	bold_font = "JetBrainsMono Nerd Font Mono Extra Bold";
+	bold_italic_font = "JetBrainsMono Nerd Font Mono Extra Bold Italic";
   };
 };
 
+programs.zoxide = {
+  enable = true;
+  enableBashIntegration = true;
+  enableZshIntegration = true;
+  enableFishIntegration = true;
+};
 
 
 programs.ghostty = {
