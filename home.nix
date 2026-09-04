@@ -90,6 +90,5 @@ programs.ghostty = {
       ];
   };
 
-}
 
 

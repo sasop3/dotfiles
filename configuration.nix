@@ -224,6 +224,17 @@
     	#python packages 
     	pygame 
 	discordpy
+	(opencv4.override { enableGtk3 = true; })
+	matplotlib
+	numpy
+	pillow
+	jupytext
+	debugpy
+	ipykernel
+	pip
+	notebook
+	jupyter
+	scikit-image
     ]))
 
 
@@ -263,6 +274,7 @@
   ];
 
   # gamescope overrides
+  /*
   nixpkgs.config.packageOverrides = pkgs: {
     steam = pkgs.steam.override {
       extraPkgs = pkgs: with pkgs; [
@@ -279,7 +291,7 @@
       ];
     };
   };
-  
+  */
   # libs for zed extensions to work.
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
