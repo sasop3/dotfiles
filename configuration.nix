@@ -262,6 +262,7 @@
     thunderbird
     uv
     wofi
+    audacity
 
 
   #java

@@ -84,11 +84,19 @@ programs.ghostty = {
   programs.neovim = {
       enable = true;
       defaultEditor = true;
+      
+      initLua = ''
+	vim.wo.number = true
+
+
+
+      '';
+
       plugins = with pkgs.vimPlugins; [
-            gruvbox-material
-            nerdtree
+            onedark-nvim
+	    nerdtree
+	    comment-nvim
+	    lualine-nvim
       ];
   };
-
-
-
+}
