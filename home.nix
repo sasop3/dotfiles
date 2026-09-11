@@ -1,4 +1,4 @@
-{ config, pkgs, ... }: {
+{ config, pkgs,lib, ... }: {
 
 
   home = {
@@ -26,7 +26,6 @@
       updateflake = "nix flake update";
       updategit = "cp /etc/nixos/*.{nix,lock} ~/dotfiles/; cp ~/.config/home-manager/* ~/dotfiles/ ;git -C ~/dotfiles/ add .; git -C ~/dotfiles/ commit; git -C ~/dotfiles/ push origin main";
       e = "exit";
-      asd = "exit"; #testing
     };
       #bashrcExtra	
       initContent = ''
@@ -43,8 +42,8 @@
 fonts.fontconfig.enable = true;
 
 programs.fastfetch = {
-
-
+	enable = true;
+	#settings = lib.importJSON ./configs/fastfetch.conf;
 };
 
 
@@ -74,6 +73,18 @@ programs.zoxide = {
   enableFishIntegration = true;
 };
 
+programs.alacritty = {
+	enable = true;
+	settings = {
+		window = {
+		dimensions = {
+		columns = 104;
+		lines = 27;
+		};
+	};
+ 	};
+};
+
 
 programs.ghostty = {
 	enable = true;
@@ -88,14 +99,15 @@ programs.ghostty = {
 		background-opacity = 0.7;
 	};
 };
+
+
+
   programs.neovim = {
       enable = true;
       defaultEditor = true;
       
       initLua = ''
 	vim.wo.number = true
-
-
 
       '';
 
