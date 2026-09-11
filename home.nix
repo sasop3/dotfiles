@@ -26,7 +26,7 @@
       updateflake = "nix flake update";
       updategit = "cp /etc/nixos/*.{nix,lock} ~/dotfiles/; cp ~/.config/home-manager/* ~/dotfiles/ ;git -C ~/dotfiles/ add .; git -C ~/dotfiles/ commit; git -C ~/dotfiles/ push origin main";
       e = "exit";
-
+      asd = "exit"; #testing
     };
       #bashrcExtra	
       initContent = ''
@@ -41,6 +41,13 @@
   };
 
 fonts.fontconfig.enable = true;
+
+programs.fastfetch = {
+
+
+};
+
+
 
 programs.kitty = {
   enable = true;
