@@ -161,6 +161,7 @@
   users.users."ali-a" = {
     isNormalUser = true;
     description = "ali-a";
+    shell = pkgs.zsh;
     extraGroups = [ "networkmanager" "wheel" "i2c"];
     packages = with pkgs; [
       kdePackages.kate
@@ -176,6 +177,9 @@
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
+  
+  # Enable zsh
+  programs.zsh.enable = true;
 
   # Install firefox.
   programs.firefox.enable = true;
@@ -218,26 +222,6 @@
     maven
     protontricks
     protonup-ng
-
-
-    (python3.withPackages (ps: with ps; [ 
-    	#python packages 
-    	pygame 
-	discordpy
-	(opencv4.override { enableGtk3 = true; })
-	matplotlib
-	numpy
-	pillow
-	jupytext
-	debugpy
-	ipykernel
-	pip
-	notebook
-	jupyter
-	scikit-image
-    ]))
-
-
     mullvad-vpn
     telegram-desktop
     lua
@@ -263,7 +247,27 @@
     uv
     wofi
     audacity
+    libreoffice
+    alacritty
 
+  #python
+    (python3.withPackages (ps: with ps; [ 
+    	#python packages 
+    	pygame 
+	discordpy
+	(opencv.override { enableGtk3 = true; })
+	matplotlib
+	numpy
+	pillow
+	jupytext
+	debugpy
+	ipykernel
+	pip
+	notebook
+	jupyter
+	scikit-image
+	pandas
+    ]))
 
   #java
     jetbrains.idea
@@ -274,25 +278,6 @@
     jdk17
   ];
 
-  # gamescope overrides
-  /*
-  nixpkgs.config.packageOverrides = pkgs: {
-    steam = pkgs.steam.override {
-      extraPkgs = pkgs: with pkgs; [
-        libXcursor
-        libXi
-        libXinerama
-        libXScrnSaver
-        libpng
-        libpulseaudio
-        libvorbis
-        stdenv.cc.cc.lib
-        libkrb5
-        keyutils
-      ];
-    };
-  };
-  */
   # libs for zed extensions to work.
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
@@ -320,9 +305,6 @@
     };
     
     mullvad-vpn.enable = true;
-
-    cloudflare-warp.enable = true;
-    cloudflare-warp.openFirewall = true;
 
   };
 

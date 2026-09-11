@@ -12,7 +12,7 @@
     ];
   };
 
-  programs.bash = {
+  programs.zsh = {
     enable = true;
 
     shellAliases = {
@@ -28,8 +28,8 @@
       e = "exit";
 
     };
-
-      bashrcExtra = ''
+      #bashrcExtra	
+      initContent = ''
     if [[ $- == *i* ]]; then
       fastfetch
       EDITOR="nvim"
