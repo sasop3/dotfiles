@@ -18,13 +18,13 @@
     shellAliases = {
       vim = "nvim";
       rebuild = "sudo nixos-rebuild switch";
-      hrebuild = "home-manager switch && sudo cp ~/.config/home-manager/home.nix /etc/nixos/";
+      hrebuild = "home-manager switch";
       cls = "clear";
-      edithome = "vim ~/.config/home-manager/home.nix";
+      edithome = "sudoedit /etc/nixos/home.nix";
       editconfig = "sudoedit /etc/nixos/configuration.nix";
       editflake = "sudoedit /etc/nixos/flake.nix";
       updateflake = "nix flake update";
-      updategit = "cp /etc/nixos/*.{nix,lock} ~/dotfiles/; cp ~/.config/home-manager/* ~/dotfiles/ ;git -C ~/dotfiles/ add .; git -C ~/dotfiles/ commit; git -C ~/dotfiles/ push origin main";
+      updategit = "cp /etc/nixos/*.{nix,lock} ~/dotfiles/; git -C ~/dotfiles/ add .; git -C ~/dotfiles/ commit; git -C ~/dotfiles/ push origin main";
       e = "exit";
     };
       #bashrcExtra	
@@ -34,6 +34,7 @@
       EDITOR="nvim"
       SUDO_EDIT="nvim"
       export PATH="$HOME/go/bin:$PATH"
+      export HOME_MANAGER_CONFIG="/etc/nixos/home.nix"
     fi
 
     '';

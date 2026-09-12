@@ -170,6 +170,7 @@
 
   # Define session variables	
   environment.sessionVariables = {
+  	HOME_MANAGER_CONFIG = "/etc/nixos/home.nix";
   	SDL_VIDEO_DRIVER = "wayland";
 	STEAM_EXTRA_COMPAT_TOOLS_PATHS = "~/.steam/root/compatibilitytools.d";
   };
