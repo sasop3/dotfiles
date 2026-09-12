@@ -24,7 +24,7 @@
       editconfig = "sudoedit /etc/nixos/configuration.nix";
       editflake = "sudoedit /etc/nixos/flake.nix";
       updateflake = "nix flake update";
-      updategit = "cp /etc/nixos/*.{nix,lock} ~/dotfiles/;cp /etc/nixos/configs ~/dotfiles/; git -C ~/dotfiles/ add .; git -C ~/dotfiles/ commit; git -C ~/dotfiles/ push origin main";
+      updategit = "cp /etc/nixos/*.{nix,lock} ~/dotfiles/;cp -r /etc/nixos/configs ~/dotfiles/; git -C ~/dotfiles/ add .; git -C ~/dotfiles/ commit; git -C ~/dotfiles/ push origin main";
       e = "exit";
     };
       #bashrcExtra	
