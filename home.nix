@@ -80,7 +80,7 @@ programs.alacritty = {
 		window = {
 		dimensions = {
 		columns = 104;
-		lines = 27;
+		lines = 25;
 		};
 	};
  	};
