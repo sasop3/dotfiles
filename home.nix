@@ -44,7 +44,7 @@ fonts.fontconfig.enable = true;
 
 programs.fastfetch = {
 	enable = true;
-	#settings = lib.importJSON ./configs/fastfetch.conf;
+	settings = builtins.fromJSON (builtins.readFile ./configs/fastfetch.json);
 };
 
 
