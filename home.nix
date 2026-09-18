@@ -26,6 +26,8 @@
       updateflake = "nix flake update";
       updategit = "cp /etc/nixos/*.{nix,lock} ~/dotfiles/;cp -r /etc/nixos/configs ~/dotfiles/; git -C ~/dotfiles/ add .; git -C ~/dotfiles/ commit; git -C ~/dotfiles/ push origin main";
       e = "exit";
+      lofi = "mpv --no-video -volume 50 'https://www.youtube.com/watch?v=rFZHOHl-L8A'";
+
     };
       #bashrcExtra	
       initContent = ''
@@ -44,7 +46,7 @@ fonts.fontconfig.enable = true;
 
 programs.fastfetch = {
 	enable = true;
-	settings = builtins.fromJSON (builtins.readFile ./configs/fastfetch.json);
+	settings = builtins.fromJSON (builtins.readFile ./configs/fastfetch/fastfetch.json);
 };
 
 
@@ -80,7 +82,7 @@ programs.alacritty = {
 		window = {
 		dimensions = {
 		columns = 104;
-		lines = 25;
+		lines = 27;
 		};
 	};
  	};

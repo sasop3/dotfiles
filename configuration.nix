@@ -25,7 +25,7 @@
     # Use latest kernel.
     kernelPackages = pkgs.linuxPackages_latest;
 
-    kernelParams = [ "usbcore.autosuspend=-1" ];
+    kernelParams = [ "usbcore.autosuspend=-1"];
   };
 
   # Enables 16Gb Swap
@@ -67,10 +67,6 @@
 
   # Fonts
 
-
-  # XDG
-  xdg.icons.fallbackCursorThemes = [ "Breeze Light" ];
-
   # Hardware
 
   hardware = { 
@@ -93,7 +89,7 @@
       # Nvidia power management. Experimental, and can cause sleep/suspend to fail.
       powerManagement.enable = true;
 
-      # Fine-grained power management. Turns off GPU when not in use.
+      # Fine-grained power management. Turns off GPU when not in usen
       powerManagement.finegrained = false; # only useful for laptops
 
       # Use the NVidia open source kernel module
@@ -251,6 +247,10 @@
     audacity
     libreoffice
     alacritty
+    mpv
+    libimobiledevice
+    openrgb
+    ntfs3g
 
   #python
     (python3.withPackages (ps: with ps; [ 
@@ -269,6 +269,7 @@
 	jupyter
 	scikit-image
 	pandas
+	pytest
     ]))
 
   #java
@@ -300,7 +301,7 @@
   # List services that you want to enable:
   services = {
     flatpak.enable = true;
-
+    usbmuxd.enable = true;
     hardware = {
       deepcool-digital-linux.enable = true;
       openrgb.enable = true;
