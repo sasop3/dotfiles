@@ -251,6 +251,14 @@
     libimobiledevice
     openrgb
     ntfs3g
+    checkra1n
+
+
+
+
+
+    #rust
+    pkg-config
 
   #python
     (python3.withPackages (ps: with ps; [ 
@@ -258,6 +266,7 @@
     	pygame 
 	discordpy
 	(opencv.override { enableGtk3 = true; })
+	opencv4
 	matplotlib
 	numpy
 	pillow
@@ -271,6 +280,7 @@
 	pandas
 	pytest
     ]))
+
 
   #java
     jetbrains.idea
@@ -313,6 +323,4 @@
 
   system.stateVersion = "26.05"; 
 }
-
-
 
