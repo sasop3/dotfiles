@@ -240,7 +240,6 @@
     pandoc
     bat
     sherlock
-    vlc
     thunderbird
     uv
     wofi
@@ -252,13 +251,8 @@
     openrgb
     ntfs3g
     checkra1n
-
-
-
-
-
-    #rust
-    pkg-config
+    davinci-resolve
+	
 
   #python
     (python3.withPackages (ps: with ps; [ 
@@ -291,7 +285,7 @@
     jdk17
   ];
 
-  # libs for zed extensions to work.
+  # nix-ld
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
   	stdenv.cc.cc.lib
