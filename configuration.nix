@@ -133,7 +133,13 @@
   };
 
   # Enable CUPS to print documents.
-  services.printing.enable = true;
+  services.printing = {
+	enable = true;
+	drivers = with pkgs; [
+		cups-filters
+		gutenprint
+	];
+  };
   services.ipp-usb.enable = true;
 
   # Enable sound with pipewire. (AUDIO)
@@ -217,10 +223,10 @@
     fd
     ripgrep
     zoxide
+    fd
     maven
     protontricks
     protonup-ng
-    mullvad-vpn
     telegram-desktop
     lua
     zed-editor
@@ -273,6 +279,7 @@
 	scikit-image
 	pandas
 	pytest
+	isort
     ]))
 
 
@@ -311,8 +318,6 @@
       openrgb.enable = true;
     };
     
-    mullvad-vpn.enable = true;
-
   };
 
   system.stateVersion = "26.05"; 
