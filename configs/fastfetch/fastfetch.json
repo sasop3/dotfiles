@@ -17,7 +17,10 @@
       "key": "Display"
     },
     "de",
-    "icons",
+    {
+      "type": "icons",
+      "format": "{1}"
+    },
     "font",
     "terminal",
     "terminalfont",
@@ -25,7 +28,7 @@
     "gpu",
     "memory",
     "swap",
-    
+
     {
       "type": "disk",
       "key": "Disk 1",
@@ -47,7 +50,7 @@
       "format": "{size-used} / {size-total} ({size-percentage})",
       "folders": "/run/media/ali-a/FE7673C376737B6B"
     },
-    
+
     "battery",
     "poweradapter",
     "localip",
