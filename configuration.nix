@@ -258,6 +258,7 @@
     ntfs3g
     checkra1n
     davinci-resolve
+    vpkedit
 	
 
   #python
