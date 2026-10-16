@@ -8,9 +8,15 @@
 	url = "github:nix-community/home-manager";
 	inputs.nixpkgs.follows = "nixpkgs";	
     };
+
+    nix-craftapps = {
+      url = "github:olafkfreund/nix-craftapps";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }: {
+  outputs = { self, nixpkgs, home-manager, nix-craftapps, ... }: {
 	nixosConfigurations.Nix-ali-a = nixpkgs.lib.nixosSystem {
 	system = "x86_64-linux";
 	modules = [ 
@@ -22,6 +28,8 @@
 			home-manager.useUserPackages = true;
 			home-manager.users.ali-a = import ./home.nix;
 		}
+		
+		nix-craftapps.nixosModules.default
 	];
     };
   };

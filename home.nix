@@ -1,6 +1,6 @@
 { config, pkgs,lib, ... }: {
 
-
+  
   home = {
     username = "ali-a";
     homeDirectory = "/home/ali-a";
@@ -27,7 +27,8 @@
       updategit = "cp /etc/nixos/*.{nix,lock} ~/dotfiles/;cp -r /etc/nixos/configs ~/dotfiles/; git -C ~/dotfiles/ add .; git -C ~/dotfiles/ commit; git -C ~/dotfiles/ push origin main";
       e = "exit";
       lofi = "mpv --no-video -volume 50 'https://www.youtube.com/watch?v=rFZHOHl-L8A'";
-
+      ipv4 = "curl -4 ifconfig.me";
+      ipv6 = "curl -6 ifconfig.me";
     };
       #bashrcExtra	
       initContent = ''

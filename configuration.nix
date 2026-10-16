@@ -8,6 +8,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+
     ];
 
   # Bootloader.
@@ -187,6 +188,14 @@
 
   # Install firefox.
   programs.firefox.enable = true;
+  
+    #Install CraftApps
+  programs.craftapps = {
+	enable = true;
+	apps.photocraft.enable = true;
+	apps.vectorcraft.enable = true;
+    	apps.pdfcraft.enable = true;
+  };
 
   # Install steam
   programs.steam = {
@@ -196,6 +205,7 @@
     dedicatedServer.openFirewall = true;
     localNetworkGameTransfers.openFirewall = true;
   };
+
   programs.gamemode.enable = true;
   
 
@@ -223,7 +233,8 @@
     fd
     ripgrep
     zoxide
-    fd
+    ack
+    nmap
     maven
     protontricks
     protonup-ng
@@ -281,6 +292,7 @@
 	pandas
 	pytest
 	isort
+	scipy
     ]))
 
 
