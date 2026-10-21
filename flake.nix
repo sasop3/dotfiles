@@ -13,10 +13,16 @@
       url = "github:olafkfreund/nix-craftapps";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    
+# look = {
+#	url = "github:kunkka19xx/look?dir=apps/linows";
+#	inputs.nixpkgs.follows = "nixpkgs";
+#
+ #   };
 
   };
 
-  outputs = { self, nixpkgs, home-manager, nix-craftapps, ... }: {
+  outputs = { self,nixpkgs, home-manager, nix-craftapps, ... }: {
 	nixosConfigurations.Nix-ali-a = nixpkgs.lib.nixosSystem {
 	system = "x86_64-linux";
 	modules = [ 
@@ -30,7 +36,16 @@
 		}
 		
 		nix-craftapps.nixosModules.default
+
+		#look.nixosModules.default
+		#{ programs.lookapp.enable = true; }
 	];
     };
-  };
+    
+
+};
+
+
+
+
 }

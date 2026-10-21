@@ -20,7 +20,7 @@
     loader.grub.device = "nodev";
     loader.grub.efiSupport = true;
     loader.grub.useOSProber = true;
-    loader.grub.default = 2;
+    loader.grub.default = 0;
     loader.timeout = 10;
     loader.efi.efiSysMountPoint = "/boot";
     # Use latest kernel.
@@ -46,7 +46,7 @@
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
 
-  # garbage collection
+  # Garbage Collection
   nix.gc = {
     automatic = true;
     dates = "weekly";
@@ -207,7 +207,6 @@
   };
 
   programs.gamemode.enable = true;
-  
 
   # List packages installed in system profile. (PROGRAMS)
   environment.systemPackages = with pkgs; [
@@ -219,6 +218,7 @@
     kitty
     prismlauncher
     git
+    systemd
     ddcutil
     ddcui
     xorg-server
@@ -270,6 +270,8 @@
     checkra1n
     davinci-resolve
     vpkedit
+    vicinae
+    yazi
 	
 
   #python
@@ -329,9 +331,10 @@
     hardware = {
       deepcool-digital-linux.enable = true;
       openrgb.enable = true;
-    };
-    
+    };  
   };
+
+  
 
   system.stateVersion = "26.05"; 
 }

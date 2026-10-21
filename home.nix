@@ -12,6 +12,12 @@
     ];
   };
 
+
+  imports = [
+	./configs/vicinae/vicinae.nix
+	
+  ];
+
   programs.zsh = {
     enable = true;
 
@@ -42,6 +48,20 @@
 
     '';
   };
+  
+
+  xdg.configFile."autostart/vicinae.desktop".text = ''
+  [Desktop Entry]
+  Type=Application
+  Name=Vicinae
+  Exec=vicinae server --open
+  StartupNotify=false
+  Terminal=false
+'';
+
+
+
+
 
 fonts.fontconfig.enable = true;
 
@@ -106,6 +126,16 @@ programs.ghostty = {
 
 
 
+#  programs.lookapp = {
+#    enable = true;
+#    theme = "kindle";
+#    settings.close_on_unfocus = true;
+#    settings.ai_enabled = false;
+#  };
+
+
+
+
   programs.neovim = {
       enable = true;
       defaultEditor = true;
@@ -122,4 +152,5 @@ programs.ghostty = {
 	    lualine-nvim
       ];
   };
+
 }
