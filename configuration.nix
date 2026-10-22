@@ -214,6 +214,7 @@
     home-manager
     neovim
     btop
+    btop-cuda
     wget
     kitty
     prismlauncher
@@ -260,7 +261,7 @@
     thunderbird
     uv
     wofi
-    audacity
+    audacity_3
     libreoffice
     alacritty
     mpv
