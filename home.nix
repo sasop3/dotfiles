@@ -29,8 +29,11 @@
       edithome = "sudoedit /etc/nixos/home.nix";
       editconfig = "sudoedit /etc/nixos/configuration.nix";
       editflake = "sudoedit /etc/nixos/flake.nix";
+      editdots = "yazi /etc/nixos/configs/";
       updateflake = "nix flake update";
       updategit = "cp /etc/nixos/*.{nix,lock} ~/dotfiles/;cp -r /etc/nixos/configs ~/dotfiles/; git -C ~/dotfiles/ add .; git -C ~/dotfiles/ commit; git -C ~/dotfiles/ push origin main";
+	
+
       e = "exit";
       lofi = "mpv --no-video -volume 50 'https://www.youtube.com/watch?v=rFZHOHl-L8A'";
       ipv4 = "curl -4 ifconfig.me";
@@ -123,17 +126,6 @@ programs.ghostty = {
 		background-opacity = 0.7;
 	};
 };
-
-
-
-#  programs.lookapp = {
-#    enable = true;
-#    theme = "kindle";
-#    settings.close_on_unfocus = true;
-#    settings.ai_enabled = false;
-#  };
-
-
 
 
   programs.neovim = {

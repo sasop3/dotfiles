@@ -188,7 +188,7 @@
 
   # Install firefox.
   programs.firefox.enable = true;
-  
+
     #Install CraftApps
   programs.craftapps = {
 	enable = true;
@@ -273,15 +273,15 @@
     vpkedit
     vicinae
     yazi
-	
+    mangohud
+    codex
 
   #python
     (python3.withPackages (ps: with ps; [ 
     	#python packages 
     	pygame 
 	discordpy
-	(opencv.override { enableGtk3 = true; })
-	opencv4
+	(opencv4.override {enableGtk3 = true;})
 	matplotlib
 	numpy
 	pillow
@@ -295,13 +295,14 @@
 	pandas
 	pytest
 	isort
+	torch
 	scipy
     ]))
-
 
   #java
     jetbrains.idea
     gradle
+    jdt-language-server
     jdk
     jdk8
     jdk11
