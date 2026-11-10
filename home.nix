@@ -15,7 +15,8 @@
 
   imports = [
 	./configs/vicinae/vicinae.nix
-	
+	./configs/fastfetch/fastfetch.nix
+	./configs/nvim/nvim.nix
   ];
 
   programs.zsh = {
@@ -62,18 +63,7 @@
   Terminal=false
 '';
 
-
-
-
-
 fonts.fontconfig.enable = true;
-
-programs.fastfetch = {
-	enable = true;
-	settings = builtins.fromJSON (builtins.readFile ./configs/fastfetch/fastfetch.json);
-};
-
-
 
 programs.kitty = {
   enable = true;
@@ -126,23 +116,4 @@ programs.ghostty = {
 		background-opacity = 0.7;
 	};
 };
-
-
-  programs.neovim = {
-      enable = true;
-      defaultEditor = true;
-      
-      initLua = ''
-	vim.wo.number = true
-
-      '';
-
-      plugins = with pkgs.vimPlugins; [
-            onedark-nvim
-	    nerdtree
-	    comment-nvim
-	    lualine-nvim
-      ];
-  };
-
 }

@@ -275,6 +275,8 @@
     yazi
     mangohud
     codex
+    qpwgraph
+    traceroute
 
   #python
     (python3.withPackages (ps: with ps; [ 
