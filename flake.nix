@@ -13,16 +13,17 @@
       url = "github:olafkfreund/nix-craftapps";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    vicinae-extensions = {
+      url = "github:vicinaehq/extensions";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     
-# look = {
-#	url = "github:kunkka19xx/look?dir=apps/linows";
-#	inputs.nixpkgs.follows = "nixpkgs";
-#
- #   };
 
   };
 
-  outputs = { self,nixpkgs, home-manager, nix-craftapps, ... }: {
+  outputs = inputs@{ self,nixpkgs, home-manager, nix-craftapps,vicinae-extensions, ... }: {
 	nixosConfigurations.Nix-ali-a = nixpkgs.lib.nixosSystem {
 	system = "x86_64-linux";
 	modules = [ 
@@ -33,12 +34,11 @@
 			home-manager.useGlobalPkgs = true;
 			home-manager.useUserPackages = true;
 			home-manager.users.ali-a = import ./home.nix;
+			home-manager.extraSpecialArgs = { inherit inputs; };
 		}
 		
 		nix-craftapps.nixosModules.default
 
-		#look.nixosModules.default
-		#{ programs.lookapp.enable = true; }
 	];
     };
     
