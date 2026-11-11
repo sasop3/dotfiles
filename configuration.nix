@@ -277,6 +277,7 @@
     codex
     qpwgraph
     traceroute
+    goodvibes
 
   #python
     (python3.withPackages (ps: with ps; [ 
