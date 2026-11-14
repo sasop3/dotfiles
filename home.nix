@@ -17,6 +17,7 @@
 	./configs/vicinae/vicinae.nix
 	./configs/fastfetch/fastfetch.nix
 	./configs/nvim/nvim.nix
+	./configs/mangohud/mangohud.nix
   ];
 
   programs.zsh = {
