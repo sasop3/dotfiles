@@ -15,6 +15,7 @@
 	    nerdtree
 	    comment-nvim
 	    lualine-nvim
+	    nvim-treesitter
       ];
   };
 }
