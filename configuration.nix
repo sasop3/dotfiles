@@ -29,6 +29,37 @@
     kernelParams = [ "usbcore.autosuspend=-1"];
   };
 
+   # Mount Drives
+fileSystems."/mnt/Data" = {
+  device = "/dev/disk/by-uuid/7A34B6C534B683A3";
+  fsType = "ntfs-3g";
+
+  options = [
+    "rw"
+    "uid=1000"
+    "gid=100"
+    "umask=0022"
+    "users"
+    "exec"
+    "nofail"
+  ];
+};
+
+fileSystems."/mnt/Data2" = {
+  device = "/dev/disk/by-uuid/FC38680A3867C1EE";
+  fsType = "ntfs-3g";
+
+  options = [
+    "rw"
+    "uid=1000"
+    "gid=100"
+    "umask=0022"
+    "users"
+    "exec"
+    "nofail"
+  ];
+};
+
   # Enables 16Gb Swap
   swapDevices = [{
     device = "/swapfile";
@@ -279,6 +310,8 @@
     qpwgraph
     traceroute
     goodvibes
+    discord
+    ntfs3g
 
   #python
     (python3.withPackages (ps: with ps; [ 
@@ -286,6 +319,7 @@
     	pygame 
 	discordpy
 	(opencv4.override {enableGtk3 = true;})
+	#opencv4
 	matplotlib
 	numpy
 	pillow

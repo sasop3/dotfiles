@@ -41,13 +41,13 @@ programs.fastfetch = {
         type = "disk";
         key = "Disk 2";
         format = "{size-used} / {size-total} ({size-percentage})";
-        folders = "/run/media/ali-a/Data";
+        folders = "/mnt/Data";
       }
       {
         type = "disk";
         key = "Disk 3";
         format = "{size-used} / {size-total} ({size-percentage})";
-        folders = "/run/media/ali-a/FC38680A3867C1EE";
+        folders = "/mnt/Data2";
       }
       {
         type = "disk";
