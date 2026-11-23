@@ -59,7 +59,7 @@
   [Desktop Entry]
   Type=Application
   Name=Vicinae
-  Exec=vicinae server --open
+  Exec=vicinae server
   StartupNotify=false
   Terminal=false
 '';

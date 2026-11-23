@@ -244,7 +244,7 @@ fileSystems."/mnt/Data2" = {
   environment.systemPackages = with pkgs; [
     vscode
     home-manager
-    neovim
+    #neovim
     btop
     btop-cuda
     wget
