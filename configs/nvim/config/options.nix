@@ -9,7 +9,6 @@
     splitright = true;
 
     autoindent = true;
-    clipboard = "unnamedplus";
     expandtab = true;
     shiftwidth = 2;
     smartindent = true;

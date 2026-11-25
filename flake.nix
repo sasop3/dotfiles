@@ -5,8 +5,8 @@
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     
     home-manager = { 
-	url = "github:nix-community/home-manager";
-	inputs.nixpkgs.follows = "nixpkgs";	
+	    url = "github:nix-community/home-manager";
+	    inputs.nixpkgs.follows = "nixpkgs";	
     };
 
     nix-craftapps = {
@@ -22,6 +22,7 @@
     nixvim = {
     	url = "github:nix-community/nixvim";
     };
+
   };
 
   outputs = inputs@{ self,nixpkgs, home-manager, nix-craftapps,vicinae-extensions, nixvim, ... }: {

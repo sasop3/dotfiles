@@ -18,6 +18,7 @@
 	./configs/fastfetch/fastfetch.nix
 	./configs/nvim/nvim.nix
 	./configs/mangohud/mangohud.nix
+  ./configs/alacritty/alacritty.nix
   ];
 
   programs.zsh = {
@@ -90,19 +91,6 @@ programs.zoxide = {
   enableZshIntegration = true;
   enableFishIntegration = true;
 };
-
-programs.alacritty = {
-	enable = true;
-	settings = {
-		window = {
-		dimensions = {
-		columns = 104;
-		lines = 27;
-		};
-	};
- 	};
-};
-
 
 programs.ghostty = {
 	enable = true;

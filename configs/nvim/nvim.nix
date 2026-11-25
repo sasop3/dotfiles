@@ -6,14 +6,16 @@
       defaultEditor = true;
 
       imports = [
-	./config/options.nix
+	      ./config/options.nix
+        ./config/keymaps.nix
+        ./config/lsp.nix
       ];
 
 
 
       plugins = {
         lualine.enable = true;
-	nvim-tree.enable = true;
+	      nvim-tree.enable = true;
       };
   };
 }

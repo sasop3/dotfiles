@@ -244,7 +244,6 @@ fileSystems."/mnt/Data2" = {
   environment.systemPackages = with pkgs; [
     vscode
     home-manager
-    #neovim
     btop
     btop-cuda
     wget
@@ -312,6 +311,7 @@ fileSystems."/mnt/Data2" = {
     goodvibes
     discord
     ntfs3g
+    solitaire-tui
 
   #python
     (python3.withPackages (ps: with ps; [ 
