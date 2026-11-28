@@ -1,21 +1,19 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, ... }:
 
 {
   programs.nixvim = {
-      enable = true;
-      defaultEditor = true;
+    enable = true;
+    defaultEditor = true;
 
-      imports = [
-	      ./config/options.nix
-        ./config/keymaps.nix
-        ./config/lsp.nix
-      ];
+    imports = [
+      ./config/options.nix
+      ./config/keymaps.nix
+      ./config/lsp.nix
+    ];
 
-
-
-      plugins = {
-        lualine.enable = true;
-	      nvim-tree.enable = true;
-      };
+    plugins = {
+      lualine.enable = true;
+      nvim-tree.enable = true;
+    };
   };
 }

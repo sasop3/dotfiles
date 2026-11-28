@@ -261,9 +261,7 @@ fileSystems."/mnt/Data2" = {
     nvibrant
     xkbcomp
     cargo
-    lutris
     fd
-    ripgrep
     zoxide
     ack
     nmap
@@ -312,6 +310,10 @@ fileSystems."/mnt/Data2" = {
     discord
     ntfs3g
     solitaire-tui
+    alejandra
+    zoom-us
+    ghostscript
+
 
   #python
     (python3.withPackages (ps: with ps; [ 

@@ -1,18 +1,20 @@
-{pkgs, ...}:
+{ pkgs, ... }:
 
 {
 
-plugins.lsp = {
+  plugins.lsp = {
     enable = true;
     servers = {
-        bashls.enable = true;
-        clangd.enable = true;
-        nixd.enable = true;
-        ruff.enable = true;
-        pyrefly.enable = true;
-        tflint.enable = true;
-        marksman.enable = true;
-      };
+      bashls.enable = true;
+      clangd.enable = true;
+      nixd.enable = true;
+      ruff.enable = true;
+      pyrefly.enable = true;
+      tflint.enable = true;
+      marksman.enable = true;
+    };
   };
+
+
 
 }
