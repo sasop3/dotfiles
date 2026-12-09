@@ -2,14 +2,19 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  stable,
+  ...
+}:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
 
-    ];
+  ];
 
   # Bootloader.
   boot = {
@@ -26,50 +31,61 @@
     # Use latest kernel.
     kernelPackages = pkgs.linuxPackages_latest;
 
-    kernelParams = [ "usbcore.autosuspend=-1"];
+    kernelParams = [ "usbcore.autosuspend=-1" ];
   };
 
-   # Mount Drives
-fileSystems."/mnt/Data" = {
-  device = "/dev/disk/by-uuid/7A34B6C534B683A3";
-  fsType = "ntfs-3g";
+  # Mount Drives
+  fileSystems."/mnt/Data" = {
+    device = "/dev/disk/by-uuid/7A34B6C534B683A3";
+    fsType = "ntfs-3g";
 
-  options = [
-    "rw"
-    "uid=1000"
-    "gid=100"
-    "umask=0022"
-    "users"
-    "exec"
-    "nofail"
-  ];
-};
+    options = [
+      "rw"
+      "uid=1000"
+      "gid=100"
+      "umask=0022"
+      "users"
+      "exec"
+      "nofail"
+    ];
+  };
 
-fileSystems."/mnt/Data2" = {
-  device = "/dev/disk/by-uuid/FC38680A3867C1EE";
-  fsType = "ntfs-3g";
+  fileSystems."/mnt/Data2" = {
+    device = "/dev/disk/by-uuid/FC38680A3867C1EE";
+    fsType = "ntfs-3g";
 
-  options = [
-    "rw"
-    "uid=1000"
-    "gid=100"
-    "umask=0022"
-    "users"
-    "exec"
-    "nofail"
-  ];
-};
+    options = [
+      "rw"
+      "uid=1000"
+      "gid=100"
+      "umask=0022"
+      "users"
+      "exec"
+      "nofail"
+    ];
+  };
 
   # Enables 16Gb Swap
-  swapDevices = [{
-    device = "/swapfile";
-    size = 16 * 1024; # 16GB
-  }];
+  swapDevices = [
+    {
+      device = "/swapfile";
+      size = 16 * 1024; # 16GB
+    }
+  ];
 
   networking.hostName = "Nix-ali-a"; # Define your hostname.
-  
+
   # Enable networking
-  networking.networkmanager.enable = true;
+  networking = {
+    networkmanager = {
+      enable = true;
+      dns = "none";
+    };
+    nameservers = [
+      "1.1.1.1"
+      "1.0.0.1"
+    ];
+  };
 
   # Set your time zone.
   time.timeZone = "Asia/Riyadh";
@@ -101,15 +117,13 @@ fileSystems."/mnt/Data2" = {
 
   # Hardware
 
-  hardware = { 
+  hardware = {
     graphics = {
-        enable = true;
-        enable32Bit = true;
+      enable = true;
+      enable32Bit = true;
     };
-    
+
     i2c.enable = true;
-
-
 
     nvidia = {
       # stable drivers
@@ -131,7 +145,7 @@ fileSystems."/mnt/Data2" = {
       nvidiaSettings = true;
     };
 
-    bluetooth = { 
+    bluetooth = {
       enable = true;
       powerOnBoot = true;
 
@@ -149,7 +163,7 @@ fileSystems."/mnt/Data2" = {
   };
 
   # Load nvidia driver for Xorg and Wayland
-  services.xserver.videoDrivers = ["nvidia"];
+  services.xserver.videoDrivers = [ "nvidia" ];
 
   # Enable the X11 windowing system.
   services.xserver.enable = true;
@@ -166,11 +180,11 @@ fileSystems."/mnt/Data2" = {
 
   # Enable CUPS to print documents.
   services.printing = {
-	enable = true;
-	drivers = with pkgs; [
-		cups-filters
-		gutenprint
-	];
+    enable = true;
+    drivers = with pkgs; [
+      cups-filters
+      gutenprint
+    ];
   };
   services.ipp-usb.enable = true;
 
@@ -186,7 +200,10 @@ fileSystems."/mnt/Data2" = {
     extraConfig.pipewire."92-low-resample" = {
       "context.properties" = {
         "default.clock.rate" = 48000;
-        "default.clock.allowed-rates" = [ 48000 44100 ];
+        "default.clock.allowed-rates" = [
+          48000
+          44100
+        ];
       };
     };
   };
@@ -196,37 +213,40 @@ fileSystems."/mnt/Data2" = {
     isNormalUser = true;
     description = "ali-a";
     shell = pkgs.zsh;
-    extraGroups = [ "networkmanager" "wheel" "i2c"];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "i2c"
+    ];
     packages = with pkgs; [
       kdePackages.kate
     ];
   };
 
-  # Define session variables	
+  # Define session variables
   environment.sessionVariables = {
-  	HOME_MANAGER_CONFIG = "/etc/nixos/home.nix";
-  	SDL_VIDEO_DRIVER = "wayland";
-	STEAM_EXTRA_COMPAT_TOOLS_PATHS = "~/.steam/root/compatibilitytools.d";
-	EDITOR = "alacritty";
-	MANGOHUD = 1;
+    HOME_MANAGER_CONFIG = "/etc/nixos/home.nix";
+    SDL_VIDEO_DRIVER = "wayland";
+    STEAM_EXTRA_COMPAT_TOOLS_PATHS = "~/.steam/root/compatibilitytools.d";
+    EDITOR = "alacritty";
+    MANGOHUD = 1;
   };
-
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
-  
+
   # Enable zsh
   programs.zsh.enable = true;
 
   # Install firefox.
   programs.firefox.enable = true;
 
-    #Install CraftApps
+  #Install CraftApps
   programs.craftapps = {
-	enable = true;
-	apps.photocraft.enable = true;
-	apps.vectorcraft.enable = true;
-    	apps.pdfcraft.enable = true;
+    enable = true;
+    apps.photocraft.enable = true;
+    apps.vectorcraft.enable = true;
+    apps.pdfcraft.enable = true;
   };
 
   # Install steam
@@ -266,8 +286,6 @@ fileSystems."/mnt/Data2" = {
     ack
     nmap
     maven
-    protontricks
-    protonup-ng
     telegram-desktop
     lua
     zed-editor
@@ -282,6 +300,8 @@ fileSystems."/mnt/Data2" = {
     wireshark
     wireshark-cli
     incus
+    protontricks
+    protonup-ng
     protonup-qt
     gh
     pandoc
@@ -296,6 +316,7 @@ fileSystems."/mnt/Data2" = {
     mpv
     libimobiledevice
     openrgb
+    stable.discord
     ntfs3g
     checkra1n
     davinci-resolve
@@ -307,39 +328,39 @@ fileSystems."/mnt/Data2" = {
     qpwgraph
     traceroute
     goodvibes
-    discord
     ntfs3g
     solitaire-tui
-    alejandra
+    nixfmt
     zoom-us
     ghostscript
 
+    #python
+    (python3.withPackages (
+      ps: with ps; [
+        #python packages
+        pygame
+        discordpy
+        (opencv4.override { enableGtk3 = true; })
+        #opencv4
+        matplotlib
+        numpy
+        pillow
+        jupytext
+        debugpy
+        ipykernel
+        pip
+        notebook
+        jupyter
+        scikit-image
+        pandas
+        pytest
+        isort
+        torch
+        scipy
+      ]
+    ))
 
-  #python
-    (python3.withPackages (ps: with ps; [ 
-    	#python packages 
-    	pygame 
-	discordpy
-	(opencv4.override {enableGtk3 = true;})
-	#opencv4
-	matplotlib
-	numpy
-	pillow
-	jupytext
-	debugpy
-	ipykernel
-	pip
-	notebook
-	jupyter
-	scikit-image
-	pandas
-	pytest
-	isort
-	torch
-	scipy
-    ]))
-
-  #java
+    #java
     jetbrains.idea
     gradle
     jdt-language-server
@@ -352,32 +373,33 @@ fileSystems."/mnt/Data2" = {
   # nix-ld
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
-  	stdenv.cc.cc.lib
-	zlib
-	libx11
-    	libxext
-    	libxxf86vm
-    	libxtst
-    	libglvnd
-    	gtk3
-    	glib
+    stdenv.cc.cc.lib
+    zlib
+    libx11
+    libxext
+    libxxf86vm
+    libxtst
+    libglvnd
+    gtk3
+    glib
   ];
 
   # Experimental
-  nix.settings.experimental-features = [ "nix-command" "flakes" ]; 
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   # List services that you want to enable:
   services = {
     flatpak.enable = true;
     usbmuxd.enable = true;
+    orca.enable = false; # causes unstability problems in firefox.
     hardware = {
       deepcool-digital-linux.enable = true;
       openrgb.enable = true;
-    };  
+    };
   };
 
-  
-
-  system.stateVersion = "26.05"; 
+  system.stateVersion = "26.05";
 }
-
