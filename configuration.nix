@@ -133,13 +133,13 @@
       modesetting.enable = true;
 
       # Nvidia power management. Experimental, and can cause sleep/suspend to fail.
-      powerManagement.enable = true;
+      powerManagement.enable = false;
 
       # Fine-grained power management. Turns off GPU when not in usen
       powerManagement.finegrained = false; # only useful for laptops
 
       # Use the NVidia open source kernel module
-      open = false;
+      open = true;
 
       # Enable the Nvidia settings menu
       nvidiaSettings = true;

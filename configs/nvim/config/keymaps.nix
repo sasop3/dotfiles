@@ -14,7 +14,7 @@
       mode = "n";
       key = "<C-s>";
       action = "<CMD>Telescope<CR>";
-      options.desc = "Format code";
+      options.desc = "launch telescope";
     }
 
   ];
