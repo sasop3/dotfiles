@@ -17,6 +17,7 @@
       nvim-tree.enable = true;
       bufferline.enable = true;
       trouble.enable = true;
+      telescope.enable = true;
     };
   };
 }
