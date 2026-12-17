@@ -31,7 +31,7 @@
     # Use latest kernel.
     kernelPackages = pkgs.linuxPackages_latest;
 
-    kernelParams = [ "usbcore.autosuspend=-1" ];
+    kernelParams = [ "usbcore.autosuspend=-1" "mem_sleep_default=s2idle" ];
   };
 
   # Mount Drives
@@ -124,20 +124,20 @@
     i2c.enable = true;
 
     nvidia = {
-      # stable drivers
+      # drivers
       package = config.boot.kernelPackages.nvidiaPackages.stable;
 
       # Modesetting is required.
       modesetting.enable = true;
 
       # Nvidia power management. Experimental, and can cause sleep/suspend to fail.
-      powerManagement.enable = false;
+      powerManagement.enable = true;
 
       # Fine-grained power management. Turns off GPU when not in usen
       powerManagement.finegrained = false; # only useful for laptops
 
       # Use the NVidia open source kernel module
-      open = true;
+      open = false;
 
       # Enable the Nvidia settings menu
       nvidiaSettings = true;
@@ -159,6 +159,7 @@
       };
     };
   };
+
 
   # Load nvidia driver for Xorg and Wayland
   services.xserver.videoDrivers = [ "nvidia" ];
@@ -331,6 +332,8 @@
     nixfmt
     zoom-us
     ghostscript
+    google-chrome
+    sqlite
 
     #python
     (python3.withPackages (

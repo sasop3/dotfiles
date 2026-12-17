@@ -12,6 +12,8 @@
 
     extensions = with inputs.vicinae-extensions.packages.${pkgs.stdenv.hostPlatform.system}; [
       nix
+      zed-recents
+      process-manager
     ];
   };
 }
