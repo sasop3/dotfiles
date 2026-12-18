@@ -9,7 +9,7 @@
   home = {
     username = "ali-a";
     homeDirectory = "/home/ali-a";
-    stateVersion = "26.05";
+    stateVersion = "27.05";
     packages = with pkgs; [
       fastfetch
       btop
