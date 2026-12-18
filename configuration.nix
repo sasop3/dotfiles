@@ -334,6 +334,7 @@
     ghostscript
     google-chrome
     sqlite
+    libnotify
 
     #python
     (python3.withPackages (
@@ -362,7 +363,7 @@
     ))
 
     #java
-    jetbrains.idea
+    intellij-idea
     gradle
     jdt-language-server
     jdk

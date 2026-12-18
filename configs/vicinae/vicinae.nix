@@ -14,6 +14,7 @@
       nix
       zed-recents
       process-manager
+      timer
     ];
   };
 }
