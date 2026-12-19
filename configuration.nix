@@ -5,7 +5,7 @@
 {
   config,
   pkgs,
-  stable,
+  stable, # 26.05 Packges
   ...
 }:
 
@@ -315,7 +315,7 @@
     mpv
     libimobiledevice
     openrgb
-    stable.discord
+    discord
     ntfs3g
     checkra1n
     davinci-resolve
