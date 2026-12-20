@@ -266,7 +266,6 @@
     btop
     btop-cuda
     wget
-    kitty
     prismlauncher
     git
     systemd
@@ -289,7 +288,6 @@
     lua
     zed-editor
     nix-ld
-    ghostty
     hunspell
     unzip
     lsd
@@ -315,7 +313,7 @@
     mpv
     libimobiledevice
     openrgb
-    discord
+    stable.discord
     ntfs3g
     checkra1n
     davinci-resolve
