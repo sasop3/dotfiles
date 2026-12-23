@@ -53,7 +53,7 @@
           type = "disk";
           key = "Disk 4";
           format = "{size-used} / {size-total} ({size-percentage})";
-          folders = "/run/media/ali-a/FE7673C376737B6B";
+          folders = "/mnt/Data3";
         }
         "battery"
         "poweradapter"
