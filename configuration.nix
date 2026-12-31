@@ -5,7 +5,7 @@
 {
   config,
   pkgs,
-  stable, # 26.05 Packges
+  stable, # 26.11 Packges
   ...
 }:
 
@@ -31,7 +31,10 @@
     # Use latest kernel.
     kernelPackages = pkgs.linuxPackages_latest;
 
-    kernelParams = [ "usbcore.autosuspend=-1" "mem_sleep_default=s2idle" ];
+    kernelParams = [
+      "usbcore.autosuspend=-1"
+      "mem_sleep_default=s2idle"
+    ];
   };
 
   # Mount Drives
@@ -52,6 +55,21 @@
 
   fileSystems."/mnt/Data2" = {
     device = "/dev/disk/by-uuid/FC38680A3867C1EE";
+    fsType = "ntfs-3g";
+
+    options = [
+      "rw"
+      "uid=1000"
+      "gid=100"
+      "umask=0022"
+      "users"
+      "exec"
+      "nofail"
+    ];
+  };
+
+  fileSystems."/mnt/Data3" = {
+    device = "/dev/disk/by-uuid/FE7673C376737B6B";
     fsType = "ntfs-3g";
 
     options = [
@@ -159,7 +177,6 @@
       };
     };
   };
-
 
   # Load nvidia driver for Xorg and Wayland
   services.xserver.videoDrivers = [ "nvidia" ];
@@ -294,6 +311,7 @@
     xxd
     go
     gcc
+    swift
     wireshark
     wireshark-cli
     incus
@@ -330,9 +348,10 @@
     nixfmt
     zoom-us
     ghostscript
-    google-chrome
     sqlite
     libnotify
+    ncdu
+    steamcmd
 
     #python
     (python3.withPackages (
