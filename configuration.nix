@@ -331,7 +331,7 @@
     mpv
     libimobiledevice
     openrgb
-    discord
+    stable.discord
     ntfs3g
     checkra1n
     davinci-resolve
