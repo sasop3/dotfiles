@@ -10,6 +10,7 @@
       ./config/keymaps.nix
       ./config/lsp.nix
       ./config/git.nix
+      ./config/cmp.nix
     ];
 
     plugins = {

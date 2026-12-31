@@ -1,6 +1,7 @@
 { pkgs, ... }:
 
 {
+  extraPackages = with pkgs; [ jdk21 ];
 
   plugins.lsp = {
     enable = true;
@@ -12,6 +13,7 @@
       pyrefly.enable = true;
       tflint.enable = true;
       marksman.enable = true;
+      jdtls.enable = true;
     };
 
   };
