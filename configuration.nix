@@ -351,7 +351,6 @@
     sqlite
     libnotify
     ncdu
-    steamcmd
 
     #python
     (python3.withPackages (

@@ -37,7 +37,7 @@
       editconfig = "sudoedit /etc/nixos/configuration.nix";
       editflake = "sudoedit /etc/nixos/flake.nix";
       editdots = "yazi /etc/nixos/configs/";
-      updateflake = "nix flake update";
+      updateflake = "sudo nix flake update";
       updategit = "cp /etc/nixos/*.{nix,lock} ~/dotfiles/;cp -r /etc/nixos/configs ~/dotfiles/;git -C ~/dotfiles/ add .; git -C ~/dotfiles/ commit; git -C ~/dotfiles/ push origin main;
       sudo ln -fs ~/dotfiles/.git /etc/nixos/.git";
 
